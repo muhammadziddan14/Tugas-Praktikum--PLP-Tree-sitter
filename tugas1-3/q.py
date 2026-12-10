@@ -15,4 +15,5 @@ hasil = QueryCursor(Query(PY, pola)).captures(tree.root_node)
 
 for nama, nodes in hasil.items():
     for n in nodes:
-        print(f"@{nama} baris {n.start_point[0] + 1}: {n.text.decode()}")
+        info = f" -> {n.named_child_count} parameter" if nama == "parameter_fungsi" else ""
+        print(f"@{nama} baris {n.start_point[0] + 1}: {n.text.decode()}{info}")

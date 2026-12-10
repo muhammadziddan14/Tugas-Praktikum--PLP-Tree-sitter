@@ -1,21 +1,13 @@
-; Menangkap identifier
-(identifier) @nama
+; Nama fungsi
+(function_definition name: (identifier) @nama_fungsi)
 
-; Menangkap nama fungsi
-(function_definition
-  name: (identifier) @nama_fungsi
-)
+; Daftar parameter (jumlahnya dihitung di q.py)
+(function_definition parameters: (parameters) @parameter_fungsi)
 
-; Menangkap parameter fungsi
-(function_definition
-  parameters: (parameters) @parameter_fungsi
-)
+; Pemanggilan print
+((call function: (identifier) @panggil_print)
+  (#eq? @panggil_print "print"))
 
-; Menangkap pemanggilan print
-(call
-  function: (identifier) @fungsi
-  (#eq? @fungsi "print")
-)
-
-; Menangkap import
+; Import biasa dan from ... import
 (import_statement) @import
+(import_from_statement) @import
