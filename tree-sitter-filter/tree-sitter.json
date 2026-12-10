@@ -7,6 +7,7 @@
       "title": "Filter",
       "scope": "source.filter",
       "file-types": ["filter"],
+      "highlights": "queries/highlights.scm",
       "injection-regex": "^filter$",
       "class-name": "TreeSitterFilter"
     }
@@ -17,13 +18,11 @@
     "description": "DSL filter sederhana",
     "authors": [
       {
-        "name": "Arif Habibi Simamora",
-        "url": ""
+        "name": "Arif Habibi Simamora"
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter/tree-sitter-filter",
-      "funding": ""
+      "repository": "https://github.com/tree-sitter/tree-sitter-filter"
     }
   },
   "bindings": {
