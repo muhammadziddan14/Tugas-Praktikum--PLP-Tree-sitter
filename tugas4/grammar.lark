@@ -1,0 +1,37 @@
+start: statement+
+
+?statement: var_decl
+          | func_def
+          | func_call
+
+var_decl: IDENT ":" TYPE "=" expr
+func_def: "func" IDENT "(" IDENT ":" TYPE ")" "->" TYPE "{" "return" expr "}"
+func_call: IDENT "(" expr ")"
+
+// Level 1 (Presedensi rendah): Penjumlahan & Pengurangan
+?expr: expr "+" term   -> add
+     | expr "-" term   -> sub
+     | term
+
+// Level 2 (Presedensi tinggi): Perkalian & Pembagian
+?term: term "*" factor -> mul
+     | term "/" factor -> div
+     | factor
+
+// Level 3 (Presedensi tertinggi): Tanda kurung & nilai atomik
+?factor: "(" expr ")"
+       | FLOAT         -> float_lit
+       | INT           -> int_lit
+       | STRING        -> str_lit
+       | IDENT         -> var_ref
+
+TYPE: "int" | "float" | "str"
+IDENT: /[a-zA-Z_][a-zA-Z0-9_]*/
+FLOAT: /\d+\.\d+/
+INT: /\d+/
+STRING: /"[^"]*"/
+COMMENT: /#[^\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
